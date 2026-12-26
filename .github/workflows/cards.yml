@@ -1,0 +1,19 @@
+name: cards
+on: pull_request
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - env:
+          JOB_LOGIN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          OWN_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 cards.py
